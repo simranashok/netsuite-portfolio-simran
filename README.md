@@ -11,7 +11,7 @@
 
 ## About
 
-I work as a NetSuite Principal Developer/Consultant, owning the full lifecycle of NetSuite implementations end to end — solution architecture, development, integration, and delivery estimation. I typically run as the sole developer/architect on engagements, translating business requirements directly into technical design and shipped automation across core ERP processes.
+I work as a NetSuite Principal Developer/Consultant, owning the full lifecycle of NetSuite implementations end to end - solution architecture, development, integration, and delivery estimation. I typically run as the sole developer/architect on engagements, translating business requirements directly into technical design and shipped automation across core ERP processes.
 
 ## Core Expertise
 
@@ -51,16 +51,66 @@ I work as a NetSuite Principal Developer/Consultant, owning the full lifecycle o
 
 ## Code Samples
 
-The [`src/`](src/) directory contains a small SuiteScript 2.1 library covering
-every script type and integration pattern above — User Event, Client Script,
-Scheduled Script, Map/Reduce, Suitelet, and RESTlet, plus reusable SFTP and
-Pagero connector modules and a shared journal entry utility consumed by the
-amortization flow. See [`src/README.md`](src/README.md) for the full index
-and how the pieces connect.
+The [`src/`](src/) directory contains SuiteScript 2.1 reference implementations covering User Event, Client Script, Scheduled Script, Map/Reduce, Suitelet, RESTlet, reusable SFTP integration, Pagero connector logic, and shared journal entry utilities. See [`src/README.md`](src/README.md) for the full index and how the pieces connect.
 
-These are original, illustrative reference implementations written to
-demonstrate the patterns — not code copied from any employer or client
-engagement.
+These are original, illustrative reference implementations written to demonstrate enterprise NetSuite patterns. They are not copied from any employer or client engagement.
+
+### Sales Process Automation
+
+This sample automates a simple sales order lifecycle from a custom staging record:
+
+- Finds pending sales request records.
+- Creates Sales Orders automatically.
+- Updates the source request with status, Sales Order reference, Fulfillment reference, and error details.
+- Attempts automatic Item Fulfillment after Sales Order creation.
+- Captures failed records with actionable error messages.
+
+Flow:
+
+```text
+Auto Sales Request
+        |
+        v
+Map/Reduce Script finds PENDING records
+        |
+        v
+Sales Order is created
+        |
+        v
+Source request is updated with Sales Order reference
+        |
+        v
+Item Fulfillment is created
+        |
+        v
+Source request is marked FULFILLED
+```
+
+Files:
+
+- [`src/FileCabinet/SuiteScripts/sales_automation/automated_sales_order_process_mr.js`](src/FileCabinet/SuiteScripts/sales_automation/automated_sales_order_process_mr.js)
+- [`docs/sales-process-automation-setup.md`](docs/sales-process-automation-setup.md)
+
+Default staging record:
+
+```text
+customrecord_auto_sales_request
+```
+
+Default statuses:
+
+```text
+PENDING
+ORDER_CREATED
+FULFILLED
+ERROR
+```
+
+Production considerations:
+
+- Test in a NetSuite Sandbox before enabling in production.
+- Confirm required transaction fields, approval workflows, inventory availability, location rules, and shipping setup.
+- Review role permissions and deployment frequency before scheduling.
 
 ## Certifications
 
