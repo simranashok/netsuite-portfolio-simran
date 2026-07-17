@@ -31,6 +31,7 @@ under `projects/`, separate from the per-script-type samples above:
 |---|---|
 | [`projects/mass-je-approval/`](projects/mass-je-approval/README.md) | Search/filter Suitelet → async Map/Reduce approval batch (via `N/task`) → progress-polling/results Suitelet |
 | [`projects/so-landed-cost-assignment/`](projects/so-landed-cost-assignment/README.md) | User Event chain (subsidiary → location → template → item) assigning a Landed Cost Template at the SO line level |
+| [`projects/po-approval-email/`](projects/po-approval-email/README.md) | No-login PO approval via emailed link + mandatory OTP: User Event notifier → external Suitelet OTP challenge → Scheduled Script applies the decision |
 
 ## How the pieces connect
 
